@@ -34,4 +34,31 @@
       }
     });
   });
+
+  var revealTargets = document.querySelectorAll(
+    ".hero__content, .hero__media, .section .section__title, .section .section__intro, .card, .timeline__item, .pricing, .review, .contact-block__main"
+  );
+
+  if (revealTargets.length && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    revealTargets.forEach(function (item, index) {
+      item.classList.add("reveal");
+      item.style.setProperty("--reveal-delay", (index % 5) * 70 + "ms");
+    });
+
+    var revealObserver = new IntersectionObserver(
+      function (entries, observer) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.15, rootMargin: "0px 0px -8% 0px" }
+    );
+
+    revealTargets.forEach(function (item) {
+      revealObserver.observe(item);
+    });
+  }
 })();

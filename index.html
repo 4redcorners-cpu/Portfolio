@@ -7,7 +7,7 @@
   <title>Евгений Ворошилов — сайты и digital-упаковка</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Serif:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Unbounded:wght@500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -28,7 +28,8 @@
           <li><a href="#about">Обо мне</a></li>
           <li><a href="#services">Услуги</a></li>
           <li><a href="#approach">Подход</a></li>
-          <li><a href="#works">Работы</a></li>
+          <li><a href="#projects">Мои проекты</a></li>
+          <li><a href="#reviews">Отзывы</a></li>
           <li><a href="#pricing">Стоимость</a></li>
           <li><a href="#contacts">Контакты</a></li>
         </ul>
@@ -44,7 +45,7 @@
       <div class="hero__bg" aria-hidden="true"></div>
       <div class="container hero__grid">
         <div class="hero__content">
-          <h1 class="hero__title">Создаю сайты и digital-упаковку через нейросети, структуру и смысл</h1>
+          <h1 class="hero__title"><span class="hero__title-accent">Создаю сайты</span> и digital-упаковку через нейросети, структуру и смысл</h1>
           <p class="hero__lead">Помогаю экспертам, проектам и малому бизнесу собрать понятный, современный и логичный сайт под конкретную задачу.</p>
 
           <div class="hero__card">
@@ -54,7 +55,7 @@
           </div>
 
           <div class="hero__buttons">
-            <a class="btn btn--primary" href="#works">Смотреть работы</a>
+            <a class="btn btn--primary" href="#projects">Мои проекты</a>
             <a class="btn btn--outline" href="#contacts">Написать</a>
           </div>
           <p class="hero__links">
@@ -63,16 +64,17 @@
             <a href="#contacts">Связаться со мной</a>
           </p>
         </div>
+        <div class="hero__media">
+          <figure class="hero__photo-wrap">
+            <img src="My_foto.jpg" alt="Евгений Ворошилов" width="480" height="600" loading="eager" class="hero__photo" />
+          </figure>
+          <div class="hero__badge">Web + AI Design</div>
+        </div>
       </div>
     </section>
 
-    <section class="section section--about" id="about">
+    <section class="section section--about section--light" id="about">
       <div class="container about">
-        <div class="about__visual">
-          <figure class="about__figure">
-            <img src="My_foto.jpg" alt="Евгений Ворошилов" width="480" height="600" loading="lazy" class="about__photo" />
-          </figure>
-        </div>
         <div class="about__text">
           <h2 class="section__title">Обо мне</h2>
           <div class="prose">
@@ -89,7 +91,7 @@
       </div>
     </section>
 
-    <section class="section section--muted" id="services">
+    <section class="section section--dark" id="services">
       <div class="container">
         <h2 class="section__title">Что я делаю</h2>
         <p class="section__intro">Помогаю собрать сайт не только визуально, но и по смыслу: от структуры и прототипа до текста, подачи и финальной упаковки.</p>
@@ -118,7 +120,7 @@
       </div>
     </section>
 
-    <section class="section" id="approach">
+    <section class="section section--light" id="approach">
       <div class="container">
         <h2 class="section__title">Как я подхожу к работе</h2>
         <p class="section__intro section__intro--narrow">Я не начинаю работу сразу с визуала. Любой проект для меня начинается со сбора данных, анализа задачи и ручной сборки прототипа. Это помогает выстроить логику сайта, понять структуру и заранее создать сильную основу для текста, дизайна и дальнейшей реализации.</p>
@@ -155,7 +157,7 @@
       </div>
     </section>
 
-    <section class="section section--muted" id="why">
+    <section class="section section--dark" id="why">
       <div class="container">
         <h2 class="section__title">Почему такой подход работает</h2>
         <ul class="check-list">
@@ -168,9 +170,9 @@
       </div>
     </section>
 
-    <section class="section" id="works">
+    <section class="section section--light" id="projects">
       <div class="container">
-        <h2 class="section__title">Мои работы</h2>
+        <h2 class="section__title">Мои проекты</h2>
         <p class="section__intro">Здесь будут примеры проектов, где можно посмотреть, как я собираю структуру, подачу и визуальное решение под конкретную задачу.</p>
         <div class="cards cards--works">
           <article class="card card--placeholder">
@@ -189,7 +191,28 @@
       </div>
     </section>
 
-    <section class="section section--pricing" id="pricing">
+    <section class="section section--dark" id="reviews">
+      <div class="container">
+        <h2 class="section__title">Отзывы</h2>
+        <p class="section__intro">Несколько коротких отзывов о подходе к работе и результатах.</p>
+        <div class="reviews">
+          <article class="review">
+            <p class="review__text">"Работа получилась чёткой и очень понятной: структура, тексты и дизайн были собраны в единую систему. Запуск прошёл без стресса."</p>
+            <p class="review__author">— Анна, эксперт-практик</p>
+          </article>
+          <article class="review">
+            <p class="review__text">"Понравилось, что проект делался не по шаблону, а под задачу. Сайт стал выглядеть современно и начал лучше конвертировать обращения."</p>
+            <p class="review__author">— Илья, владелец малого бизнеса</p>
+          </article>
+          <article class="review">
+            <p class="review__text">"Очень комфортная коммуникация и сильная визуальная подача. В итоге получили аккуратный сайт, который действительно отражает бренд."</p>
+            <p class="review__author">— Мария, продюсер проектов</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--pricing section--light" id="pricing">
       <div class="container">
         <h2 class="section__title">Стоимость услуг</h2>
         <p class="section__intro section__intro--narrow">Стоимость зависит от задачи, объёма сайта, количества блоков, уровня проработки и наполнения.</p>
@@ -214,7 +237,7 @@
       </div>
     </section>
 
-    <section class="section section--contact" id="contacts">
+    <section class="section section--contact section--dark" id="contacts">
       <div class="container contact-block">
         <div class="contact-block__main">
           <h2 class="section__title">Связаться со мной</h2>
