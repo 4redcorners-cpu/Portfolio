@@ -35,6 +35,46 @@
     });
   });
 
+  var initTiltedCardEffect = function () {
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var mobile = window.matchMedia("(max-width: 640px)").matches;
+    if (reduce || mobile) return;
+
+    var cards = Array.prototype.slice.call(document.querySelectorAll("[data-tilt-card]"));
+    cards.forEach(function (card) {
+      var target = card.querySelector(".hero__photo-wrap");
+      var caption = card.querySelector(".tilted-card-caption");
+      if (!target || !caption) return;
+
+      var captionText = card.getAttribute("data-tilt-caption") || "";
+      caption.textContent = captionText;
+
+      card.addEventListener("mousemove", function (e) {
+        var rect = card.getBoundingClientRect();
+        var offsetX = e.clientX - rect.left - rect.width / 2;
+        var offsetY = e.clientY - rect.top - rect.height / 2;
+        var rotateX = (offsetY / (rect.height / 2)) * -8;
+        var rotateY = (offsetX / (rect.width / 2)) * 8;
+        target.style.transform =
+          "rotate(-1.5deg) rotateX(" + rotateX.toFixed(2) + "deg) rotateY(" + rotateY.toFixed(2) + "deg) scale(1.03)";
+
+        caption.style.left = e.clientX - rect.left + "px";
+        caption.style.top = e.clientY - rect.top + "px";
+      });
+
+      card.addEventListener("mouseenter", function () {
+        card.classList.add("is-tilt-hover");
+      });
+
+      card.addEventListener("mouseleave", function () {
+        card.classList.remove("is-tilt-hover");
+        target.style.transform = "rotate(-1.5deg) rotateX(0deg) rotateY(0deg) scale(1)";
+      });
+    });
+  };
+
+  initTiltedCardEffect();
+
   var navLinks = Array.prototype.slice.call(
     document.querySelectorAll(".site-nav__list a[href^='#']")
   );
